@@ -1,0 +1,155 @@
+[gd_scene format=3 uid="uid://dnjgmkv3b5w2q"]
+
+[ext_resource type="Script" uid="uid://eujnn6o03nbr" path="res://player.gd" id="1_0xm2m"]
+[ext_resource type="Texture2D" uid="uid://dalbcumujbc2g" path="res://icon.svg" id="1_ig7tw"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pll8k"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_04yqd"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_k0c2n"]
+
+[node name="Node2D" type="Node2D" unique_id=2019754633]
+
+[node name="Player" type="CharacterBody2D" parent="." unique_id=1704678948]
+position = Vector2(608, 384)
+script = ExtResource("1_0xm2m")
+
+[node name="Skin" type="Sprite2D" parent="Player" unique_id=1629711198]
+texture = ExtResource("1_ig7tw")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player" unique_id=2035289028]
+shape = SubResource("RectangleShape2D_pll8k")
+
+[node name="Area2D" type="Area2D" parent="Player" unique_id=129376659]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player/Area2D" unique_id=1495368315]
+shape = SubResource("RectangleShape2D_04yqd")
+
+[node name="ItemOnHand" type="Sprite2D" parent="Player" unique_id=1705404339]
+visible = false
+position = Vector2(-21, -88)
+scale = Vector2(0.2109375, 0.234375)
+texture = ExtResource("1_ig7tw")
+
+[node name="Stove" type="Area2D" parent="." unique_id=1946060937 groups=["stove"]]
+position = Vector2(826, 102)
+
+[node name="Sprite2D" type="Sprite2D" parent="Stove" unique_id=1533359970 groups=["stove"]]
+position = Vector2(0, -67.5)
+scale = Vector2(1, 0.6484375)
+texture = ExtResource("1_ig7tw")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Stove" unique_id=877226293 groups=["stove"]]
+shape = SubResource("RectangleShape2D_k0c2n")
+
+[node name="Fridge" type="Area2D" parent="." unique_id=99322736 groups=["fridge"]]
+position = Vector2(143, 180)
+rotation = -1.5519516
+
+[node name="Sprite2D" type="Sprite2D" parent="Fridge" unique_id=1958038611 groups=["fridge"]]
+position = Vector2(0, -80.06097)
+scale = Vector2(1, 0.8447026)
+texture = ExtResource("1_ig7tw")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Fridge" unique_id=1073667479 groups=["fridge"]]
+shape = SubResource("RectangleShape2D_k0c2n")
+
+[node name="DishRack" type="Area2D" parent="." unique_id=2126504788 groups=["dishrack"]]
+position = Vector2(228.00003, 97)
+rotation = -0.008173943
+
+[node name="Sprite2D" type="Sprite2D" parent="DishRack" unique_id=454935754 groups=["dishrack"]]
+position = Vector2(0, -36.525337)
+scale = Vector2(1, 0.16445842)
+texture = ExtResource("1_ig7tw")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DishRack" unique_id=302257874 groups=["dishrack"]]
+shape = SubResource("RectangleShape2D_k0c2n")
+
+[node name="Table" type="Area2D" parent="." unique_id=738500426 groups=["table"]]
+position = Vector2(423, 99)
+rotation = 6.28307
+
+[node name="Sprite2D" type="Sprite2D" parent="Table" unique_id=291744037 groups=["table"]]
+position = Vector2(-0.9940262, -52.000114)
+scale = Vector2(0.517895, 0.46703234)
+texture = ExtResource("1_ig7tw")
+
+[node name="Dish" type="Sprite2D" parent="Table" unique_id=1623035244 groups=["table"]]
+visible = false
+modulate = Color(0, 0, 0, 1)
+position = Vector2(-1.597992, -46.0157)
+scale = Vector2(0.19616246, 0.19609827)
+texture = ExtResource("1_ig7tw")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Table" unique_id=308652108 groups=["table"]]
+shape = SubResource("RectangleShape2D_k0c2n")
+
+[node name="CuttingTable" type="Area2D" parent="." unique_id=1044026957 groups=["cuttingtable"]]
+position = Vector2(617, 98.00001)
+rotation = -0.0037448406
+
+[node name="Sprite2D" type="Sprite2D" parent="CuttingTable" unique_id=641895187 groups=["cuttingtable"]]
+position = Vector2(0.19846535, -52.999638)
+scale = Vector2(0.6974659, 0.41972938)
+texture = ExtResource("1_ig7tw")
+
+[node name="Bread" type="Sprite2D" parent="CuttingTable" unique_id=169045878 groups=["cuttingtable"]]
+visible = false
+modulate = Color(0.9903112, 0.86259633, 0.78269994, 1)
+position = Vector2(34.40057, -45.701176)
+scale = Vector2(0.19616246, 0.19609827)
+texture = ExtResource("1_ig7tw")
+
+[node name="Bread2" type="Sprite2D" parent="CuttingTable" unique_id=1166297379 groups=["cuttingtable"]]
+visible = false
+modulate = Color(0.9903112, 0.86259633, 0.78269994, 1)
+position = Vector2(-26.5971, -46.234127)
+scale = Vector2(0.19616246, 0.19609827)
+texture = ExtResource("1_ig7tw")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CuttingTable" unique_id=56568347 groups=["cuttingtable"]]
+shape = SubResource("RectangleShape2D_k0c2n")
+
+[node name="MainUI" type="CanvasLayer" parent="." unique_id=819035208]
+
+[node name="Interact" type="Label" parent="MainUI" unique_id=1163110672]
+offset_right = 40.0
+offset_bottom = 23.0
+
+[node name="FridgeUI" type="CanvasLayer" parent="." unique_id=468480625]
+visible = false
+
+[node name="VBoxContainer" type="VBoxContainer" parent="FridgeUI" unique_id=1244842043]
+offset_left = 6.0
+offset_top = 345.0
+offset_right = 91.0
+offset_bottom = 527.0
+
+[node name="IngredientLabel1" type="Label" parent="FridgeUI/VBoxContainer" unique_id=821729627]
+layout_mode = 2
+text = "Beef"
+
+[node name="IngredientButton1" type="Button" parent="FridgeUI/VBoxContainer" unique_id=2045869158]
+layout_mode = 2
+text = "Pick up"
+
+[node name="IngredientLabel2" type="Label" parent="FridgeUI/VBoxContainer" unique_id=1283175027]
+layout_mode = 2
+text = "Bun"
+
+[node name="IngredientButton2" type="Button" parent="FridgeUI/VBoxContainer" unique_id=925762913]
+layout_mode = 2
+text = "Pick up"
+
+[node name="IngredientLabel3" type="Label" parent="FridgeUI/VBoxContainer" unique_id=965679238]
+layout_mode = 2
+text = "Vegetables"
+
+[node name="IngredientButton3" type="Button" parent="FridgeUI/VBoxContainer" unique_id=1307525420]
+layout_mode = 2
+text = "Pick up"
+
+[connection signal="area_entered" from="Player/Area2D" to="Player" method="_on_area_2d_area_entered"]
+[connection signal="area_exited" from="Player/Area2D" to="Player" method="_on_area_2d_area_exited"]
