@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://bgb5b278njhco"]
+
+[ext_resource type="Script" uid="uid://tod652jkblao" path="res://gd/table.gd" id="1_y45yr"]
+[ext_resource type="Texture2D" uid="uid://dalbcumujbc2g" path="res://icon.svg" id="2_kls61"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_k0c2n"]
+
+[node name="Table" type="Area2D" unique_id=861537544 groups=["table"]]
+rotation = 6.28307
+scale = Vector2(0.6400012, 0.6400012)
+script = ExtResource("1_y45yr")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=46895643 groups=["table"]]
+position = Vector2(-0.9940262, -52.000114)
+scale = Vector2(0.517895, 0.46703234)
+texture = ExtResource("2_kls61")
+
+[node name="Plate" type="Sprite2D" parent="." unique_id=2022092388 groups=["table"]]
+visible = false
+modulate = Color(0, 0, 0, 1)
+position = Vector2(-1.597992, -46.0157)
+scale = Vector2(0.19616246, 0.19609827)
+texture = ExtResource("2_kls61")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1700736347 groups=["table"]]
+shape = SubResource("RectangleShape2D_k0c2n")
+
+[node name="Label" type="Label" parent="." unique_id=1948330075]
+offset_left = -31.248861
+offset_top = -9.378584
+offset_right = 8.751139
+offset_bottom = 13.621416
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
+[connection signal="area_exited" from="." to="." method="_on_area_exited"]

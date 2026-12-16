@@ -2,8 +2,10 @@
 
 [ext_resource type="Texture2D" uid="uid://dalbcumujbc2g" path="res://icon.svg" id="1_a7rub"]
 [ext_resource type="Script" uid="uid://eujnn6o03nbr" path="res://gd/player.gd" id="2_g6ans"]
-[ext_resource type="Script" uid="uid://tod652jkblao" path="res://gd/table.gd" id="3_8kplt"]
+[ext_resource type="Script" uid="uid://u42mbmb8tcja" path="res://tscn/stove.gd" id="3_g6ans"]
 [ext_resource type="Script" uid="uid://dhxaps2m7f7fd" path="res://gd/cashier.gd" id="4_ao1ln"]
+[ext_resource type="PackedScene" uid="uid://bgb5b278njhco" path="res://tscn/table.tscn" id="4_g6ans"]
+[ext_resource type="Script" uid="uid://c3gbb5gu0u7mm" path="res://tscn/main_ui.gd" id="6_8kplt"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_k0c2n"]
 
@@ -49,31 +51,55 @@ offset_right = 67.0
 offset_bottom = -2.0
 show_percentage = false
 
-[node name="Player" type="CharacterBody2D" parent="." unique_id=1704678948]
+[node name="Player" type="CharacterBody2D" parent="." unique_id=1704678948 groups=["player"]]
 position = Vector2(608, 384)
+scale = Vector2(0.6400012, 0.6400012)
 script = ExtResource("2_g6ans")
 
-[node name="Skin" type="Sprite2D" parent="Player" unique_id=1629711198]
+[node name="Skin" type="Sprite2D" parent="Player" unique_id=1629711198 groups=["player"]]
 texture = ExtResource("1_a7rub")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Player" unique_id=2035289028]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player" unique_id=2035289028 groups=["player"]]
 shape = SubResource("RectangleShape2D_pll8k")
 
-[node name="Area2D" type="Area2D" parent="Player" unique_id=129376659]
+[node name="Area2D" type="Area2D" parent="Player" unique_id=129376659 groups=["player"]]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Player/Area2D" unique_id=1495368315]
 shape = SubResource("RectangleShape2D_04yqd")
 
-[node name="ItemOnHand" type="Sprite2D" parent="Player" unique_id=1705404339]
+[node name="ItemOnHand" type="Sprite2D" parent="Player" unique_id=1705404339 groups=["player"]]
 visible = false
 position = Vector2(-21, -88)
 scale = Vector2(0.2109375, 0.234375)
 texture = ExtResource("1_a7rub")
 
-[node name="Camera2D" type="Camera2D" parent="Player" unique_id=515220826]
+[node name="Player2" type="CharacterBody2D" parent="." unique_id=1938234928 groups=["player"]]
+position = Vector2(395, 299)
+scale = Vector2(0.6400012, 0.6400012)
+script = ExtResource("2_g6ans")
+player_id = 2
+
+[node name="Skin" type="Sprite2D" parent="Player2" unique_id=165885961 groups=["player"]]
+texture = ExtResource("1_a7rub")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player2" unique_id=1248541818 groups=["player"]]
+shape = SubResource("RectangleShape2D_pll8k")
+
+[node name="Area2D" type="Area2D" parent="Player2" unique_id=260894145 groups=["player"]]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player2/Area2D" unique_id=701768179 groups=["player"]]
+shape = SubResource("RectangleShape2D_04yqd")
+
+[node name="ItemOnHand" type="Sprite2D" parent="Player2" unique_id=466323789 groups=["player"]]
+visible = false
+position = Vector2(-21, -88)
+scale = Vector2(0.2109375, 0.234375)
+texture = ExtResource("1_a7rub")
 
 [node name="Stove" type="Area2D" parent="." unique_id=1946060937 groups=["stove"]]
 position = Vector2(826, 102)
+scale = Vector2(0.6400012, 0.6400012)
+script = ExtResource("3_g6ans")
 
 [node name="Sprite2D" type="Sprite2D" parent="Stove" unique_id=1533359970 groups=["stove"]]
 position = Vector2(0, -67.5)
@@ -94,6 +120,7 @@ show_percentage = false
 [node name="StockRawBeef" type="Area2D" parent="." unique_id=99322736 groups=["stockrawbeef"]]
 position = Vector2(143, 180)
 rotation = -1.5519516
+scale = Vector2(0.6400012, 0.6400012)
 
 [node name="Sprite2D" type="Sprite2D" parent="StockRawBeef" unique_id=1958038611 groups=["stockrawbeef"]]
 position = Vector2(0, -80.06097)
@@ -106,6 +133,7 @@ shape = SubResource("RectangleShape2D_k0c2n")
 [node name="StockUpBun" type="Area2D" parent="." unique_id=136046424 groups=["stockupbun"]]
 position = Vector2(143, 323)
 rotation = -1.5519516
+scale = Vector2(0.6400012, 0.6400012)
 
 [node name="Sprite2D" type="Sprite2D" parent="StockUpBun" unique_id=1971859129 groups=["stockupbun"]]
 position = Vector2(0, -80.06097)
@@ -118,6 +146,7 @@ shape = SubResource("RectangleShape2D_k0c2n")
 [node name="StockDownBun" type="Area2D" parent="." unique_id=524405435 groups=["stockdownbun"]]
 position = Vector2(982.0001, 158)
 rotation = -4.6888056
+scale = Vector2(0.6400012, 0.6400012)
 
 [node name="Sprite2D" type="Sprite2D" parent="StockDownBun" unique_id=1884116172 groups=["stockdownbun"]]
 position = Vector2(0, -80.06097)
@@ -130,6 +159,7 @@ shape = SubResource("RectangleShape2D_k0c2n")
 [node name="StockVegs" type="Area2D" parent="." unique_id=510314512 groups=["stockvegs"]]
 position = Vector2(980.0001, 321)
 rotation = -4.681344
+scale = Vector2(0.6400012, 0.6400012)
 
 [node name="Sprite2D" type="Sprite2D" parent="StockVegs" unique_id=1728212937 groups=["stockvegs"]]
 position = Vector2(0, -80.06097)
@@ -139,61 +169,29 @@ texture = ExtResource("1_a7rub")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StockVegs" unique_id=319812683 groups=["stockvegs"]]
 shape = SubResource("RectangleShape2D_k0c2n")
 
-[node name="DishRack" type="Area2D" parent="." unique_id=2126504788 groups=["dishrack"]]
+[node name="PlateRack" type="Area2D" parent="." unique_id=2126504788 groups=["platerack"]]
 position = Vector2(228.00003, 97)
 rotation = -0.008173943
+scale = Vector2(0.6400012, 0.6400012)
 
-[node name="Sprite2D" type="Sprite2D" parent="DishRack" unique_id=454935754 groups=["dishrack"]]
+[node name="Sprite2D" type="Sprite2D" parent="PlateRack" unique_id=454935754 groups=["platerack"]]
 position = Vector2(0, -36.525337)
 scale = Vector2(1, 0.16445842)
 texture = ExtResource("1_a7rub")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="DishRack" unique_id=302257874 groups=["dishrack"]]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PlateRack" unique_id=302257874 groups=["platerack"]]
 shape = SubResource("RectangleShape2D_k0c2n")
 
-[node name="Table" type="Area2D" parent="." unique_id=738500426 groups=["table"]]
+[node name="Table" parent="." unique_id=861537544 instance=ExtResource("4_g6ans")]
 position = Vector2(423, 99)
-rotation = 6.28307
-script = ExtResource("3_8kplt")
 
-[node name="Sprite2D" type="Sprite2D" parent="Table" unique_id=291744037 groups=["table"]]
-position = Vector2(-0.9940262, -52.000114)
-scale = Vector2(0.517895, 0.46703234)
-texture = ExtResource("1_a7rub")
-
-[node name="Dish" type="Sprite2D" parent="Table" unique_id=1623035244 groups=["table"]]
-visible = false
-modulate = Color(0, 0, 0, 1)
-position = Vector2(-1.597992, -46.0157)
-scale = Vector2(0.19616246, 0.19609827)
-texture = ExtResource("1_a7rub")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Table" unique_id=308652108 groups=["table"]]
-shape = SubResource("RectangleShape2D_k0c2n")
-
-[node name="Table2" type="Area2D" parent="." unique_id=172774330 groups=["table"]]
-position = Vector2(342, 99)
-rotation = 6.28307
-script = ExtResource("3_8kplt")
-
-[node name="Sprite2D" type="Sprite2D" parent="Table2" unique_id=130090380 groups=["table"]]
-position = Vector2(-0.9940262, -52.000114)
-scale = Vector2(0.517895, 0.46703234)
-texture = ExtResource("1_a7rub")
-
-[node name="Dish" type="Sprite2D" parent="Table2" unique_id=419913021 groups=["table"]]
-visible = false
-modulate = Color(0, 0, 0, 1)
-position = Vector2(-1.597992, -46.0157)
-scale = Vector2(0.19616246, 0.19609827)
-texture = ExtResource("1_a7rub")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Table2" unique_id=984901355 groups=["table"]]
-shape = SubResource("RectangleShape2D_k0c2n")
+[node name="Table2" parent="." unique_id=1413427267 instance=ExtResource("4_g6ans")]
+position = Vector2(331, 99.00001)
 
 [node name="Trash" type="Area2D" parent="." unique_id=1059094848 groups=["trash"]]
 position = Vector2(563, 100)
 rotation = 6.28307
+scale = Vector2(0.6400012, 0.6400012)
 
 [node name="Sprite2D" type="Sprite2D" parent="Trash" unique_id=973689715 groups=["trash"]]
 position = Vector2(-0.9940262, -52.000114)
@@ -211,8 +209,9 @@ texture = ExtResource("1_a7rub")
 shape = SubResource("RectangleShape2D_k0c2n")
 
 [node name="Cashier" type="Area2D" parent="." unique_id=1748050680 groups=["cashier"]]
-position = Vector2(456.00003, 618)
+position = Vector2(339.99997, 455.00006)
 rotation = 3.1356897
+scale = Vector2(0.6400012, 0.6400012)
 script = ExtResource("4_ao1ln")
 
 [node name="Sprite2D" type="Sprite2D" parent="Cashier" unique_id=2141875876 groups=["cashier"]]
@@ -244,10 +243,18 @@ position = Vector2(-0.60688484, -236.00766)
 position = Vector2(2.7732427, -130.98587)
 
 [node name="MainUI" type="CanvasLayer" parent="." unique_id=819035208]
+script = ExtResource("6_8kplt")
 
 [node name="Interact" type="Label" parent="MainUI" unique_id=1163110672]
 offset_right = 40.0
 offset_bottom = 23.0
+
+[node name="Score" type="Label" parent="MainUI" unique_id=606041052]
+offset_left = 124.0
+offset_top = 3.0
+offset_right = 164.0
+offset_bottom = 26.0
+text = "score: 0"
 
 [node name="FridgeUI" type="CanvasLayer" parent="." unique_id=468480625]
 visible = false
@@ -282,12 +289,7 @@ text = "Vegetables"
 layout_mode = 2
 text = "Pick up"
 
-[node name="Label" type="Label" parent="." unique_id=1953506458]
-offset_left = 249.0
-offset_top = -47.0
-offset_right = 458.0
-offset_bottom = -24.0
-text = "dish first before anythingw"
-
 [connection signal="area_entered" from="Player/Area2D" to="Player" method="_on_area_2d_area_entered"]
 [connection signal="area_exited" from="Player/Area2D" to="Player" method="_on_area_2d_area_exited"]
+[connection signal="area_entered" from="Player2/Area2D" to="Player2" method="_on_area_2d_area_entered"]
+[connection signal="area_exited" from="Player2/Area2D" to="Player2" method="_on_area_2d_area_exited"]
