@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://dalbcumujbc2g" path="res://icon.svg" id="1_7tiyv"]
 [ext_resource type="Script" uid="uid://bfw2ak1oceavv" path="res://gd/customer.gd" id="1_r8ta2"]
+[ext_resource type="Texture2D" uid="uid://bpjye0n0wahrg" path="res://customer.png" id="2_yeor3"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_pll8k"]
 
@@ -11,7 +12,9 @@
 script = ExtResource("1_r8ta2")
 
 [node name="Skin" type="Sprite2D" parent="." unique_id=958308836]
-texture = ExtResource("1_7tiyv")
+position = Vector2(1.0000038, -3.8146973e-06)
+scale = Vector2(0.22656247, 0.22656247)
+texture = ExtResource("2_yeor3")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=488403447]
 shape = SubResource("RectangleShape2D_pll8k")

@@ -9,6 +9,24 @@ extends CharacterBody2D
 @onready var pg_stove: ProgressBar = $"../Stove/ProgressBar"
 @onready var pg_cuttingtable: ProgressBar = $"../CuttingTable/ProgressBar"
 
+@onready var beef_texture = preload("res://beef_hand.png")
+@onready var downbun_texture = preload("res://downbun_hand.png")
+@onready var upbun_texture = preload("res://upbun_hand.png")
+@onready var vegs_texture = preload("res://vegs_hand.png")
+@onready var cookedbeef_texture = preload("res://cookedbeef_hand.png")
+@onready var plate_texture = preload("res://plate_hand.png")
+@onready var burger_texture = preload("res://burger_hand.png")
+
+@onready var asp1: AudioStreamPlayer = $"../AudioStreamPlayer"
+@onready var asp2: AudioStreamPlayer = $"../AudioStreamPlayer2"
+@onready var plate_sfx = preload("res://freesound_community-plate-rack_5-79456.mp3")
+@onready var cooking_sfx = preload("res://justsomesounds-cooking-sound-442650.mp3")
+@onready var put_sfx = preload("res://freesound_community-put_item-83043.mp3")
+@onready var place_sfx = preload("res://freesound_community-place-100513.mp3")
+@onready var purge_sfx = preload("res://i_talha-booth_bindrop-637674.mp3")
+@onready var bell_sfx = preload("res://soundreality-bell-sound-effect-613873.mp3")
+@onready var correct_sfx = preload("res://freesound_community-correct-6033.mp3")
+
 var item_on_hand = ""
 var walkspeed: int = 300
 var player_moving: bool = true
@@ -47,6 +65,17 @@ func _physics_process(_delta: float) -> void:
 		
 	interact_label.text = item_on_hand
 
+func play_sfx(sfx: AudioStream) -> void:
+	if sfx == null:
+		return
+	var sfx_player = AudioStreamPlayer.new()
+	sfx_player.stream = sfx
+	add_child(sfx_player)
+	sfx_player.play()
+	
+	sfx_player.finished.connect(sfx_player.queue_free)
+	
+
 func _on_area_2d_area_entered(area: Area2D) -> void:
 	nearby_station = area
 	if area.is_in_group("stove"):
@@ -81,12 +110,14 @@ func stove_is_triggereddd() -> void:
 	print("STOOOVEEE")
 	interact_label.text = "this is stove"
 	if item_on_hand == "beef":
+		
 		interact_label.text = "cooking..."
 		item_on_hand_2d.visible = false
 		pg_stove.visible = true
 		var tween = create_tween()
 		tween.tween_property(pg_stove, "value", 100, 3.0)
-		await get_tree().create_timer(3.0).timeout
+		await get_tree().create_timer(5.0).timeout
+
 		pg_stove.value = 0
 		pg_stove.visible = false
 		item_on_hand_2d.visible = true
@@ -110,10 +141,11 @@ func stove_is_triggered() -> void:
 		if cooked == "burntbeef":
 			item_on_hand = "burntbeef"
 			item_on_hand_2d.visible = true
-			item_on_hand_2d.modulate = Color.BLACK
+			item_on_hand_2d.texture = beef_texture
+			item_on_hand_2d.modulate = Color.BROWN
 		if cooked == "cookedbeef":
 			item_on_hand = "cookedbeef"
-			item_on_hand_2d.modulate = Color.BROWN
+			item_on_hand_2d.texture = cookedbeef_texture
 			item_on_hand_2d.visible = true
 
 	
@@ -131,9 +163,11 @@ func sv_is_triggered() -> void:
 	
 func platerack_is_triggered() -> void:
 	if item_on_hand == "":
+		play_sfx(plate_sfx)
 		print("WAOWOAWOAIWOAIWIA")
 		item_on_hand = "plate"
-		item_on_hand_2d.modulate = Color.BLACK
+		item_on_hand_2d.modulate = Color.WHITE
+		item_on_hand_2d.texture = plate_texture
 		item_on_hand_2d.visible = true
 
 func table_is_triggereddd() -> void:
@@ -170,12 +204,19 @@ func table_is_triggereddd() -> void:
 func table_is_triggered() -> void:
 	if nearby_station == null or not nearby_station.has_method("add_item"):
 		return
-	if item_on_hand in ["plate", "cookedbeef", "vegs", "downbun", "upbun"]:
+	if item_on_hand == "plate":
+		play_sfx(place_sfx)
+		nearby_station.add_item(item_on_hand)
+		item_on_hand = ""
+		item_on_hand_2d.visible = false
+	if item_on_hand in ["cookedbeef", "vegs", "downbun", "upbun"] and nearby_station.get("has_plate") == true:
+		play_sfx(place_sfx)
 		nearby_station.add_item(item_on_hand)
 		item_on_hand = ""
 		item_on_hand_2d.visible = false
 		
 func cuttingtable_is_triggered() -> void:
+	return
 	if item_on_hand == "bun":
 		item_on_hand = ""
 		item_on_hand_2d.visible = false
@@ -202,30 +243,37 @@ func cuttingtable_is_triggered() -> void:
 		item_on_hand_2d.visible = true
 		
 func trash_is_triggered() -> void:
-	item_on_hand = ""
-	item_on_hand_2d.visible = false
+	if item_on_hand != "":
+		play_sfx(purge_sfx)
+		item_on_hand = ""
+		item_on_hand_2d.visible = false
 		
 func beef_picked() -> void:
 	if item_on_hand == "":
+		play_sfx(put_sfx)
 		item_on_hand_2d.visible = true
+		item_on_hand_2d.texture = beef_texture
 		item_on_hand = "beef"
 		
 func bunup_picked() -> void:
 	if item_on_hand == "":
+		play_sfx(put_sfx)
 		item_on_hand_2d.visible = true
-		item_on_hand_2d.modulate = Color.WHEAT
+		item_on_hand_2d.texture = upbun_texture
 		item_on_hand = "upbun"
 		
 func bundown_picked() -> void:
 	if item_on_hand == "":
+		play_sfx(put_sfx)
 		item_on_hand_2d.visible = true
-		item_on_hand_2d.modulate = Color.WHEAT
+		item_on_hand_2d.texture = downbun_texture
 		item_on_hand = "downbun"
 		
 func veg_picked() -> void:
 	if item_on_hand == "":
+		play_sfx(put_sfx)
 		item_on_hand_2d.visible = true
-		item_on_hand_2d.modulate = Color.GREEN
+		item_on_hand_2d.texture = vegs_texture
 		item_on_hand = "vegs"
 		
 func dish_pickeddd() -> void:
@@ -239,10 +287,12 @@ func dish_picked() -> void:
 		return
 	
 	if nearby_station.get("burger_ready") == true:
+		play_sfx(put_sfx)
 		burger_held = true
 		item_on_hand = "burger"
 		item_on_hand_2d.visible = true
-		item_on_hand_2d.modulate = Color.AQUA
+		item_on_hand_2d.modulate = Color.WHITE
+		item_on_hand_2d.texture = burger_texture
 		if nearby_station.has_method("clear"):
 			nearby_station.clear()
 		print("burgerrr")
@@ -261,19 +311,22 @@ func dish_picked() -> void:
 	
 	match taken:
 		"plate": 
-			print("picked plate")
+			item_on_hand_2d.texture = plate_texture
 		"cookedbeef":
-			print("picked cookedbeef")
+			item_on_hand_2d.texture = cookedbeef_texture
 		"vegs":
-			print("picked vegs")
+			item_on_hand_2d.texture = vegs_texture
 		"downbun":
-			print("picked downbun")
+			item_on_hand_2d.texture = downbun_texture
 		"upbun":
-			print("picked upbun")
+			item_on_hand_2d.texture = upbun_texture
+		"burger":
+			item_on_hand_2d.texture = burger_texture
 		
 func cashier_is_triggered(cashier: Area2D) -> void:
 	if burger_held == true or item_on_hand == "burger":
 		if cashier.has_method("serve_customer"):
+			play_sfx(bell_sfx)
 			cashier.serve_customer()
 			Events.score += 1
 			Events.beep.emit()

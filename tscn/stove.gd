@@ -9,6 +9,19 @@ var burn_dur: float = 5.0
 var is_burnt: bool = false
 var id: int = 0
 
+@onready var cooking_sfx = preload("res://justsomesounds-cooking-sound-442650.mp3")
+@onready var bell_sfx = preload("res://soundreality-bell-sound-effect-613873.mp3")
+
+func play_sfx(sfx: AudioStream) -> void:
+	if sfx == null:
+		return
+	var sfx_player = AudioStreamPlayer.new()
+	sfx_player.stream = sfx
+	add_child(sfx_player)
+	sfx_player.play()
+	
+	sfx_player.finished.connect(sfx_player.queue_free)
+
 func start_cook() -> void:
 	if has_beef or is_cooked:
 		return
@@ -23,6 +36,7 @@ func start_cook() -> void:
 	pg_stove.value = 0
 	pg_stove.visible = true
 	
+	play_sfx(cooking_sfx)
 	var tween = create_tween()
 	tween.tween_property(pg_stove, "value", 100.0, cook_dur)
 	await tween.finished
@@ -34,6 +48,7 @@ func start_cook() -> void:
 	pg_stove.modulate = Color.RED
 	is_cooked = true
 	print("cooked")
+	play_sfx(bell_sfx)
 	
 	await get_tree().create_timer(burn_dur).timeout
 	if not is_instance_valid(self) or curr_s != id or not has_beef or not is_cooked:

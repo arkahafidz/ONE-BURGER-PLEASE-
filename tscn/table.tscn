@@ -1,28 +1,68 @@
 [gd_scene format=3 uid="uid://bgb5b278njhco"]
 
 [ext_resource type="Script" uid="uid://tod652jkblao" path="res://gd/table.gd" id="1_y45yr"]
-[ext_resource type="Texture2D" uid="uid://dalbcumujbc2g" path="res://icon.svg" id="2_kls61"]
+[ext_resource type="Texture2D" uid="uid://ceqj0caoep7ct" path="res://table.png" id="2_t2gtm"]
+[ext_resource type="Texture2D" uid="uid://djkv4pu5xtfad" path="res://plate_hand.png" id="3_kls61"]
+[ext_resource type="Texture2D" uid="uid://dujtxmtqskogx" path="res://cookedbeef_hand.png" id="5_jk1b1"]
+[ext_resource type="Texture2D" uid="uid://cuew6cy67trnq" path="res://downbun_hand.png" id="6_4cyxn"]
+[ext_resource type="Texture2D" uid="uid://cnrgix5yj7e0g" path="res://vegs_hand.png" id="7_u42ce"]
+[ext_resource type="Texture2D" uid="uid://cfxxpn03dgwqf" path="res://upbun_hand.png" id="8_e8g6d"]
+[ext_resource type="Texture2D" uid="uid://dd6xv65ossi06" path="res://nomark.png" id="8_jk1b1"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_k0c2n"]
+size = Vector2(81.87036, 49.070705)
 
 [node name="Table" type="Area2D" unique_id=861537544 groups=["table"]]
 rotation = 6.28307
 scale = Vector2(0.6400012, 0.6400012)
 script = ExtResource("1_y45yr")
 
+[node name="Up" type="TextureRect" parent="." unique_id=273602913]
+visible = false
+offset_left = -28.115404
+offset_top = -82.81558
+offset_right = 483.88458
+offset_bottom = 429.18442
+texture = ExtResource("8_e8g6d")
+
+[node name="Vegs" type="TextureRect" parent="." unique_id=1753314596]
+visible = false
+offset_left = -28.115404
+offset_top = -75.96345
+offset_right = 483.88458
+offset_bottom = 436.03656
+texture = ExtResource("7_u42ce")
+
+[node name="CB" type="TextureRect" parent="." unique_id=321796935]
+visible = false
+offset_left = -28.115404
+offset_top = -69.11131
+offset_right = 483.88458
+offset_bottom = 442.88867
+texture = ExtResource("5_jk1b1")
+
+[node name="Down" type="TextureRect" parent="." unique_id=2137312258]
+visible = false
+offset_left = -28.115404
+offset_top = -62.25917
+offset_right = 483.88458
+offset_bottom = 449.74084
+texture = ExtResource("6_4cyxn")
+
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=46895643 groups=["table"]]
-position = Vector2(-0.9940262, -52.000114)
-scale = Vector2(0.517895, 0.46703234)
-texture = ExtResource("2_kls61")
+position = Vector2(0.004676819, -40.624924)
+scale = Vector2(0.1862818, 0.167987)
+texture = ExtResource("2_t2gtm")
 
 [node name="Plate" type="Sprite2D" parent="." unique_id=2022092388 groups=["table"]]
 visible = false
-modulate = Color(0, 0, 0, 1)
-position = Vector2(-1.597992, -46.0157)
-scale = Vector2(0.19616246, 0.19609827)
-texture = ExtResource("2_kls61")
+position = Vector2(0.005040884, -43.749916)
+scale = Vector2(0.10960442, 0.10956856)
+texture = ExtResource("3_kls61")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1700736347 groups=["table"]]
+position = Vector2(-0.0021629333, 18.749966)
+scale = Vector2(0.99999994, 0.99999994)
 shape = SubResource("RectangleShape2D_k0c2n")
 
 [node name="Label" type="Label" parent="." unique_id=1948330075]
@@ -30,6 +70,69 @@ offset_left = -31.248861
 offset_top = -9.378584
 offset_right = 8.751139
 offset_bottom = 13.621416
+
+[node name="Burger" type="VBoxContainer" parent="." unique_id=2077028449]
+offset_left = -28.115406
+offset_top = -82.81558
+offset_right = 483.88458
+offset_bottom = 615.18445
+scale = Vector2(0.11051834, 0.11051834)
+theme_override_constants/separation = -450
+alignment = 2
+
+[node name="Control" type="Control" parent="." unique_id=1133017119]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="UpbunHand" type="Sprite2D" parent="Control" unique_id=587913940]
+visible = false
+position = Vector2(81.258675, -76.553)
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("8_e8g6d")
+
+[node name="VegsHand" type="Sprite2D" parent="Control" unique_id=1390093417]
+visible = false
+position = Vector2(81.25669, -59.365517)
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("7_u42ce")
+
+[node name="DownbunHand" type="Sprite2D" parent="Control" unique_id=1017564420]
+visible = false
+position = Vector2(81.25309, -28.115583)
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("6_4cyxn")
+
+[node name="CookedbeefHand" type="Sprite2D" parent="Control" unique_id=1814532502]
+visible = false
+position = Vector2(79.69238, -43.740738)
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("5_jk1b1")
+
+[node name="1" type="Sprite2D" parent="Control" unique_id=1849231977]
+visible = false
+position = Vector2(118.759315, -82.79866)
+scale = Vector2(0.044166017, 0.044166017)
+texture = ExtResource("8_jk1b1")
+
+[node name="2" type="Sprite2D" parent="Control" unique_id=2083352281]
+visible = false
+position = Vector2(117.19466, -64.048874)
+scale = Vector2(0.044166017, 0.044166017)
+texture = ExtResource("8_jk1b1")
+
+[node name="3" type="Sprite2D" parent="Control" unique_id=343650870]
+visible = false
+position = Vector2(117.192314, -43.73641)
+scale = Vector2(0.044166017, 0.044166017)
+texture = ExtResource("8_jk1b1")
+
+[node name="4" type="Sprite2D" parent="Control" unique_id=808762360]
+visible = false
+position = Vector2(118.7523, -21.86127)
+scale = Vector2(0.044166017, 0.044166017)
+texture = ExtResource("8_jk1b1")
 
 [connection signal="area_entered" from="." to="." method="_on_area_entered"]
 [connection signal="area_exited" from="." to="." method="_on_area_exited"]

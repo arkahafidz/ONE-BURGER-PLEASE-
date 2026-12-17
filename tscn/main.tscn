@@ -3,15 +3,34 @@
 [ext_resource type="Texture2D" uid="uid://dalbcumujbc2g" path="res://icon.svg" id="1_a7rub"]
 [ext_resource type="Script" uid="uid://eujnn6o03nbr" path="res://gd/player.gd" id="2_g6ans"]
 [ext_resource type="Script" uid="uid://u42mbmb8tcja" path="res://tscn/stove.gd" id="3_g6ans"]
+[ext_resource type="Texture2D" uid="uid://djyvqpmo8o33j" path="res://player1.png" id="3_hegun"]
 [ext_resource type="Script" uid="uid://dhxaps2m7f7fd" path="res://gd/cashier.gd" id="4_ao1ln"]
 [ext_resource type="PackedScene" uid="uid://bgb5b278njhco" path="res://tscn/table.tscn" id="4_g6ans"]
+[ext_resource type="Texture2D" uid="uid://1j7kiaxc7bga" path="res://player2.png" id="4_mn6q8"]
+[ext_resource type="Texture2D" uid="uid://dwtee0q04omcl" path="res://stove.png" id="4_q8ief"]
+[ext_resource type="Texture2D" uid="uid://i2vsksntljtk" path="res://dishrack.png" id="5_ap273"]
 [ext_resource type="Script" uid="uid://c3gbb5gu0u7mm" path="res://tscn/main_ui.gd" id="6_8kplt"]
+[ext_resource type="Texture2D" uid="uid://b4cik83r0h7x3" path="res://beef.png" id="7_tfptk"]
+[ext_resource type="Texture2D" uid="uid://gvy8g04smap8" path="res://upbun.png" id="8_k3nvp"]
+[ext_resource type="Texture2D" uid="uid://bmyv6o21ekrma" path="res://downbun.png" id="9_b7fts"]
+[ext_resource type="Texture2D" uid="uid://xerh7qtmm8p2" path="res://vegs.png" id="10_fco5v"]
+[ext_resource type="Texture2D" uid="uid://bk1vc15nvbjub" path="res://trash.png" id="13_18iqq"]
+[ext_resource type="Texture2D" uid="uid://dke1afypq254j" path="res://cashier.png" id="15_mn6q8"]
+[ext_resource type="AudioStream" uid="uid://co2l7tnbht2y6" path="res://yurasoop-kitchen-lo-fi-503126.mp3" id="17_tfptk"]
+[ext_resource type="Texture2D" uid="uid://bjrv1rje3tjlo" path="res://key-forward-slash.png" id="18_18iqq"]
+[ext_resource type="Texture2D" uid="uid://bku52mou5y740" path="res://key-keyboard-arrows.png" id="19_6sltt"]
+[ext_resource type="Texture2D" uid="uid://cm5axqio6uc1" path="res://key-keyboard-wasd.png" id="20_sqsrg"]
+[ext_resource type="Texture2D" uid="uid://d2oje835bcvvx" path="res://key-q.png" id="21_s3ifu"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_k0c2n"]
+size = Vector2(147.02536, 81.88982)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_pll8k"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_04yqd"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pll8k"]
+bg_color = Color(0.527709, 0.48281962, 0.46972978, 1)
 
 [node name="Node2D" type="Node2D" unique_id=2019754633]
 
@@ -52,12 +71,14 @@ offset_bottom = -2.0
 show_percentage = false
 
 [node name="Player" type="CharacterBody2D" parent="." unique_id=1704678948 groups=["player"]]
-position = Vector2(608, 384)
+position = Vector2(780, 267)
 scale = Vector2(0.6400012, 0.6400012)
 script = ExtResource("2_g6ans")
 
 [node name="Skin" type="Sprite2D" parent="Player" unique_id=1629711198 groups=["player"]]
-texture = ExtResource("1_a7rub")
+position = Vector2(-3.1250153, -1.5258789e-05)
+scale = Vector2(0.22253399, 0.22253399)
+texture = ExtResource("3_hegun")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Player" unique_id=2035289028 groups=["player"]]
 shape = SubResource("RectangleShape2D_pll8k")
@@ -73,14 +94,23 @@ position = Vector2(-21, -88)
 scale = Vector2(0.2109375, 0.234375)
 texture = ExtResource("1_a7rub")
 
+[node name="Label" type="Label" parent="Player" unique_id=1966743270]
+offset_left = -10.937479
+offset_top = 71.87486
+offset_right = 29.062521
+offset_bottom = 94.87486
+text = "P1"
+
 [node name="Player2" type="CharacterBody2D" parent="." unique_id=1938234928 groups=["player"]]
-position = Vector2(395, 299)
+position = Vector2(374, 255)
 scale = Vector2(0.6400012, 0.6400012)
 script = ExtResource("2_g6ans")
 player_id = 2
 
 [node name="Skin" type="Sprite2D" parent="Player2" unique_id=165885961 groups=["player"]]
-texture = ExtResource("1_a7rub")
+position = Vector2(-1.5624924, -1.5625114)
+scale = Vector2(0.23626706, 0.23626706)
+texture = ExtResource("4_mn6q8")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Player2" unique_id=1248541818 groups=["player"]]
 shape = SubResource("RectangleShape2D_pll8k")
@@ -96,17 +126,25 @@ position = Vector2(-21, -88)
 scale = Vector2(0.2109375, 0.234375)
 texture = ExtResource("1_a7rub")
 
+[node name="Label" type="Label" parent="Player2" unique_id=508707387]
+offset_left = -10.937479
+offset_top = 71.87486
+offset_right = 29.062521
+offset_bottom = 94.87486
+text = "P2"
+
 [node name="Stove" type="Area2D" parent="." unique_id=1946060937 groups=["stove"]]
-position = Vector2(826, 102)
+position = Vector2(829, 121)
 scale = Vector2(0.6400012, 0.6400012)
 script = ExtResource("3_g6ans")
 
 [node name="Sprite2D" type="Sprite2D" parent="Stove" unique_id=1533359970 groups=["stove"]]
-position = Vector2(0, -67.5)
-scale = Vector2(1, 0.6484375)
-texture = ExtResource("1_a7rub")
+position = Vector2(3.1250105, -67.18738)
+scale = Vector2(0.20117188, 0.18316633)
+texture = ExtResource("4_q8ief")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Stove" unique_id=877226293 groups=["stove"]]
+position = Vector2(0, -18.749964)
 shape = SubResource("RectangleShape2D_k0c2n")
 
 [node name="ProgressBar" type="ProgressBar" parent="Stove" unique_id=1352387670]
@@ -123,11 +161,13 @@ rotation = -1.5519516
 scale = Vector2(0.6400012, 0.6400012)
 
 [node name="Sprite2D" type="Sprite2D" parent="StockRawBeef" unique_id=1958038611 groups=["stockrawbeef"]]
-position = Vector2(0, -80.06097)
-scale = Vector2(1, 0.8447026)
-texture = ExtResource("1_a7rub")
+position = Vector2(6.3389473, -91.73384)
+scale = Vector2(0.3150978, 0.3300619)
+texture = ExtResource("7_tfptk")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StockRawBeef" unique_id=1073667479 groups=["stockrawbeef"]]
+position = Vector2(9.284983, -4.8633194)
+scale = Vector2(1.0000001, 1.0000001)
 shape = SubResource("RectangleShape2D_k0c2n")
 
 [node name="StockUpBun" type="Area2D" parent="." unique_id=136046424 groups=["stockupbun"]]
@@ -136,11 +176,12 @@ rotation = -1.5519516
 scale = Vector2(0.6400012, 0.6400012)
 
 [node name="Sprite2D" type="Sprite2D" parent="StockUpBun" unique_id=1971859129 groups=["stockupbun"]]
-position = Vector2(0, -80.06097)
-scale = Vector2(1, 0.8447026)
-texture = ExtResource("1_a7rub")
+position = Vector2(4.246746, -106.34872)
+scale = Vector2(0.3746981, 0.39784083)
+texture = ExtResource("8_k3nvp")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StockUpBun" unique_id=1697073877 groups=["stockupbun"]]
+position = Vector2(10.876652, -3.3305397)
 shape = SubResource("RectangleShape2D_k0c2n")
 
 [node name="StockDownBun" type="Area2D" parent="." unique_id=524405435 groups=["stockdownbun"]]
@@ -149,9 +190,9 @@ rotation = -4.6888056
 scale = Vector2(0.6400012, 0.6400012)
 
 [node name="Sprite2D" type="Sprite2D" parent="StockDownBun" unique_id=1884116172 groups=["stockdownbun"]]
-position = Vector2(0, -80.06097)
-scale = Vector2(1, 0.8447026)
-texture = ExtResource("1_a7rub")
+position = Vector2(8.576324, -100.229706)
+scale = Vector2(0.4508753, 0.38866535)
+texture = ExtResource("9_b7fts")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StockDownBun" unique_id=2113959301 groups=["stockdownbun"]]
 shape = SubResource("RectangleShape2D_k0c2n")
@@ -162,41 +203,42 @@ rotation = -4.681344
 scale = Vector2(0.6400012, 0.6400012)
 
 [node name="Sprite2D" type="Sprite2D" parent="StockVegs" unique_id=1728212937 groups=["stockvegs"]]
-position = Vector2(0, -80.06097)
-scale = Vector2(1, 0.8447026)
-texture = ExtResource("1_a7rub")
+position = Vector2(1.1447296, -114.152664)
+scale = Vector2(0.474253, 0.45023254)
+texture = ExtResource("10_fco5v")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StockVegs" unique_id=319812683 groups=["stockvegs"]]
 shape = SubResource("RectangleShape2D_k0c2n")
 
 [node name="PlateRack" type="Area2D" parent="." unique_id=2126504788 groups=["platerack"]]
-position = Vector2(228.00003, 97)
+position = Vector2(251.00002, 108.00001)
 rotation = -0.008173943
 scale = Vector2(0.6400012, 0.6400012)
 
 [node name="Sprite2D" type="Sprite2D" parent="PlateRack" unique_id=454935754 groups=["platerack"]]
-position = Vector2(0, -36.525337)
-scale = Vector2(1, 0.16445842)
-texture = ExtResource("1_a7rub")
+position = Vector2(-7.3908043, -51.624535)
+scale = Vector2(0.31481418, 0.18719643)
+texture = ExtResource("5_ap273")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="PlateRack" unique_id=302257874 groups=["platerack"]]
+position = Vector2(-6.1731977, -9.425756)
 shape = SubResource("RectangleShape2D_k0c2n")
 
 [node name="Table" parent="." unique_id=861537544 instance=ExtResource("4_g6ans")]
-position = Vector2(423, 99)
+position = Vector2(383, 96.00001)
 
 [node name="Table2" parent="." unique_id=1413427267 instance=ExtResource("4_g6ans")]
-position = Vector2(331, 99.00001)
+position = Vector2(683, 97)
 
 [node name="Trash" type="Area2D" parent="." unique_id=1059094848 groups=["trash"]]
-position = Vector2(563, 100)
+position = Vector2(536.00006, 105.00001)
 rotation = 6.28307
 scale = Vector2(0.6400012, 0.6400012)
 
 [node name="Sprite2D" type="Sprite2D" parent="Trash" unique_id=973689715 groups=["trash"]]
-position = Vector2(-0.9940262, -52.000114)
-scale = Vector2(0.517895, 0.46703234)
-texture = ExtResource("1_a7rub")
+position = Vector2(-3.1195831, -46.87527)
+scale = Vector2(0.22795112, 0.2290291)
+texture = ExtResource("13_18iqq")
 
 [node name="Dish" type="Sprite2D" parent="Trash" unique_id=854221167 groups=["trash"]]
 visible = false
@@ -206,18 +248,20 @@ scale = Vector2(0.19616246, 0.19609827)
 texture = ExtResource("1_a7rub")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Trash" unique_id=495498604 groups=["trash"]]
+position = Vector2(3.1267943, -15.62461)
 shape = SubResource("RectangleShape2D_k0c2n")
 
 [node name="Cashier" type="Area2D" parent="." unique_id=1748050680 groups=["cashier"]]
-position = Vector2(339.99997, 455.00006)
+position = Vector2(806, 430.99997)
 rotation = 3.1356897
 scale = Vector2(0.6400012, 0.6400012)
 script = ExtResource("4_ao1ln")
 
 [node name="Sprite2D" type="Sprite2D" parent="Cashier" unique_id=2141875876 groups=["cashier"]]
-position = Vector2(-1.7048111, -50.010914)
-scale = Vector2(1.7955891, 0.41972938)
-texture = ExtResource("1_a7rub")
+position = Vector2(23.584547, -24.861053)
+rotation = -3.1319284
+scale = Vector2(0.6658536, 0.55094445)
+texture = ExtResource("15_mn6q8")
 
 [node name="Bread" type="Sprite2D" parent="Cashier" unique_id=1176535702 groups=["cashier"]]
 visible = false
@@ -234,6 +278,7 @@ scale = Vector2(0.19616246, 0.19609827)
 texture = ExtResource("1_a7rub")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Cashier" unique_id=1930445537 groups=["cashier"]]
+position = Vector2(-18.841919, 15.51416)
 shape = SubResource("RectangleShape2D_k0c2n")
 
 [node name="SpawnPoint" type="Node2D" parent="Cashier" unique_id=1750707375]
@@ -250,11 +295,47 @@ offset_right = 40.0
 offset_bottom = 23.0
 
 [node name="Score" type="Label" parent="MainUI" unique_id=606041052]
-offset_left = 124.0
-offset_top = 3.0
-offset_right = 164.0
-offset_bottom = 26.0
+offset_left = 39.0
+offset_top = 21.0
+offset_right = 99.0
+offset_bottom = 44.0
 text = "score: 0"
+
+[node name="KeyForwardSlash" type="Sprite2D" parent="MainUI" unique_id=2055960451]
+position = Vector2(268.38007, 600)
+scale = Vector2(0.060000118, 0.060000118)
+texture = ExtResource("18_18iqq")
+
+[node name="KeyKeyboardArrows" type="Sprite2D" parent="MainUI" unique_id=1761518646]
+position = Vector2(199.38008, 606)
+scale = Vector2(0.15773469, 0.15773469)
+texture = ExtResource("19_6sltt")
+
+[node name="KeyKeyboardWasd" type="Sprite2D" parent="MainUI" unique_id=1888615239]
+position = Vector2(55.18007, 605.00006)
+scale = Vector2(0.1647659, 0.1647659)
+texture = ExtResource("20_sqsrg")
+
+[node name="KeyQ" type="Sprite2D" parent="MainUI" unique_id=375717864]
+position = Vector2(123.18007, 599.00006)
+scale = Vector2(0.060000118, 0.060000118)
+texture = ExtResource("21_s3ifu")
+
+[node name="P1" type="Label" parent="MainUI" unique_id=980654995]
+offset_left = 65.18008
+offset_top = 557.0
+offset_right = 146.18008
+offset_bottom = 580.0
+scale = Vector2(0.6000012, 0.6000012)
+text = "P1 Control"
+
+[node name="P2" type="Label" parent="MainUI" unique_id=1372346390]
+offset_left = 208.38008
+offset_top = 560.0
+offset_right = 289.38007
+offset_bottom = 583.0
+scale = Vector2(0.6000012, 0.6000012)
+text = "P2 Control"
 
 [node name="FridgeUI" type="CanvasLayer" parent="." unique_id=468480625]
 visible = false
@@ -288,6 +369,18 @@ text = "Vegetables"
 [node name="IngredientButton3" type="Button" parent="FridgeUI/VBoxContainer" unique_id=1307525420]
 layout_mode = 2
 text = "Pick up"
+
+[node name="Panel" type="Panel" parent="." unique_id=1207799459]
+z_index = -1000
+offset_right = 1150.0
+offset_bottom = 650.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_pll8k")
+metadata/_edit_lock_ = true
+
+[node name="Music" type="AudioStreamPlayer" parent="." unique_id=384711755]
+stream = ExtResource("17_tfptk")
+volume_db = -16.0
+autoplay = true
 
 [connection signal="area_entered" from="Player/Area2D" to="Player" method="_on_area_2d_area_entered"]
 [connection signal="area_exited" from="Player/Area2D" to="Player" method="_on_area_2d_area_exited"]
