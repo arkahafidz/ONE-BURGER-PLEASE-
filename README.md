@@ -2,12 +2,14 @@
 
 Cook and serve burgers for customers
 you can do it yourself or with your friends!
+(it's two player local game, forgot to mention it earlier)
 
 ## How to Play
 
 1. It's pretty straightforward: cook burgers for incoming customers, either solo or with friends.
 2. Stack the ingredients in order: `plate` -> `downbun` -> `vegs` -> `cookedbeef` -> `cheese` -> `tomato` -> `upbun`.
 3. Press `Q` or `/` to pick up burgers or ingredients.
+4. WASD + Q for P1, and Arrow keys + / for P2
 
 ## Screenshots
 
