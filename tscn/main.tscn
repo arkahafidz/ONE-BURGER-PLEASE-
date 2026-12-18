@@ -25,6 +25,7 @@
 [ext_resource type="Texture2D" uid="uid://d2oje835bcvvx" path="res://assets/key-q.png" id="21_s3ifu"]
 [ext_resource type="Texture2D" uid="uid://dlaxltgm0vkoq" path="res://assets/star_glow.png" id="24_xxyn0"]
 [ext_resource type="Texture2D" uid="uid://bykti13387fq" path="res://assets/star_empty.png" id="25_ydd80"]
+[ext_resource type="AudioStream" uid="uid://co2l7tnbht2y6" path="res://sfx/yurasoop-kitchen-lo-fi-503126.mp3" id="26_ydd80"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_xxyn0"]
 font = ExtResource("4_6sltt")
@@ -424,6 +425,11 @@ offset_right = 1150.0
 offset_bottom = 650.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_pll8k")
 metadata/_edit_lock_ = true
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1104344653]
+stream = ExtResource("26_ydd80")
+volume_db = -20.0
+autoplay = true
 
 [connection signal="area_entered" from="Player/Area2D" to="Player" method="_on_area_2d_area_entered"]
 [connection signal="area_exited" from="Player/Area2D" to="Player" method="_on_area_2d_area_exited"]
