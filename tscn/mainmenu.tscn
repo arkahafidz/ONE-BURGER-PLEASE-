@@ -82,7 +82,7 @@ offset_right = 774.0
 offset_bottom = 353.0
 text = "Thanks to Pixabay for Sound Effects!
 
-Made by Arka with love ❤️"
+Made by Arka with love <3"
 label_settings = SubResource("LabelSettings_l55u2")
 
 [node name="BurgerHand" type="Sprite2D" parent="." unique_id=1463719666]

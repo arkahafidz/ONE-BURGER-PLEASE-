@@ -28,7 +28,7 @@ func _process(delta: float) -> void:
 		pg_cust.value = wait_timer
 		if wait_timer <= 0.0:
 			is_waiting = false
-			label_cust.text = "😡💢"
+			label_cust.text = ">:("
 			await get_tree().create_timer(1.0).timeout
 			customer_left()
 		
@@ -70,7 +70,7 @@ func serve_customer() -> void:
 		return
 	if is_instance_valid(active_customer):
 		var label_cust = active_customer.get_node_or_null("Panel/Label")
-		label_cust.text = "😍❤️"
+		label_cust.text = ":D <3"
 		play_sfx(thanks_sfx)
 		await get_tree().create_timer(1.0).timeout
 		active_customer.queue_free()
