@@ -1,12 +1,29 @@
 [gd_scene format=3 uid="uid://dp2kyek54ljwn"]
 
-[ext_resource type="Texture2D" uid="uid://dalbcumujbc2g" path="res://icon.svg" id="1_7tiyv"]
 [ext_resource type="Script" uid="uid://bfw2ak1oceavv" path="res://gd/customer.gd" id="1_r8ta2"]
-[ext_resource type="Texture2D" uid="uid://bpjye0n0wahrg" path="res://customer.png" id="2_yeor3"]
+[ext_resource type="Texture2D" uid="uid://bpjye0n0wahrg" path="res://assets/customer.png" id="2_yeor3"]
+[ext_resource type="FontFile" uid="uid://c1hkteisepuad" path="res://assets/Caveat-VariableFont_wght.ttf" id="4_2ivym"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_pll8k"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_04yqd"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_sqsrg"]
+font = ExtResource("4_2ivym")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ydd80"]
+bg_color = Color(0.18000486, 0.1800049, 0.18000478, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_66cgr"]
+bg_color = Color(0.8967988, 0.3427218, 1.92523e-07, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
 
 [node name="Customer" type="CharacterBody2D" unique_id=240523300]
 script = ExtResource("1_r8ta2")
@@ -24,18 +41,33 @@ shape = SubResource("RectangleShape2D_pll8k")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=2055960897]
 shape = SubResource("RectangleShape2D_04yqd")
 
-[node name="ItemOnHand" type="Sprite2D" parent="." unique_id=607355823]
+[node name="Panel" type="Panel" parent="." unique_id=31023365]
 visible = false
-position = Vector2(-21, -88)
-scale = Vector2(0.2109375, 0.234375)
-texture = ExtResource("1_7tiyv")
+offset_left = 72.0
+offset_top = -31.0
+offset_right = 180.0
+offset_bottom = 38.0
 
-[node name="Label" type="Label" parent="." unique_id=820744499]
-offset_left = 88.0
-offset_top = -75.0
-offset_right = 201.0
-offset_bottom = 33.0
+[node name="Label" type="Label" parent="Panel" unique_id=820744499]
+layout_mode = 0
+offset_left = 3.0
+offset_top = 4.0
+offset_right = 105.0
+offset_bottom = 65.0
+label_settings = SubResource("LabelSettings_sqsrg")
 autowrap_mode = 2
+
+[node name="ProgressBar" type="ProgressBar" parent="." unique_id=1089497338]
+offset_left = -67.0
+offset_top = -38.0
+offset_right = -60.0
+offset_bottom = 33.0
+theme_override_styles/background = SubResource("StyleBoxFlat_ydd80")
+theme_override_styles/fill = SubResource("StyleBoxFlat_66cgr")
+max_value = 30.0
+value = 30.0
+fill_mode = 3
+show_percentage = false
 
 [connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]
 [connection signal="area_exited" from="Area2D" to="." method="_on_area_2d_area_exited"]

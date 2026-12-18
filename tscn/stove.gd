@@ -9,8 +9,8 @@ var burn_dur: float = 5.0
 var is_burnt: bool = false
 var id: int = 0
 
-@onready var cooking_sfx = preload("res://justsomesounds-cooking-sound-442650.mp3")
-@onready var bell_sfx = preload("res://soundreality-bell-sound-effect-613873.mp3")
+@onready var cooking_sfx = preload("res://sfx/justsomesounds-cooking-sound-442650.mp3")
+@onready var bell_sfx = preload("res://sfx/soundreality-bell-sound-effect-613873.mp3")
 
 func play_sfx(sfx: AudioStream) -> void:
 	if sfx == null:

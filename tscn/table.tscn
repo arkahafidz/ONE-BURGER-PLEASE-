@@ -1,16 +1,23 @@
 [gd_scene format=3 uid="uid://bgb5b278njhco"]
 
 [ext_resource type="Script" uid="uid://tod652jkblao" path="res://gd/table.gd" id="1_y45yr"]
-[ext_resource type="Texture2D" uid="uid://ceqj0caoep7ct" path="res://table.png" id="2_t2gtm"]
-[ext_resource type="Texture2D" uid="uid://djkv4pu5xtfad" path="res://plate_hand.png" id="3_kls61"]
-[ext_resource type="Texture2D" uid="uid://dujtxmtqskogx" path="res://cookedbeef_hand.png" id="5_jk1b1"]
-[ext_resource type="Texture2D" uid="uid://cuew6cy67trnq" path="res://downbun_hand.png" id="6_4cyxn"]
-[ext_resource type="Texture2D" uid="uid://cnrgix5yj7e0g" path="res://vegs_hand.png" id="7_u42ce"]
-[ext_resource type="Texture2D" uid="uid://cfxxpn03dgwqf" path="res://upbun_hand.png" id="8_e8g6d"]
-[ext_resource type="Texture2D" uid="uid://dd6xv65ossi06" path="res://nomark.png" id="8_jk1b1"]
+[ext_resource type="Texture2D" uid="uid://ceqj0caoep7ct" path="res://assets/table.png" id="2_t2gtm"]
+[ext_resource type="Texture2D" uid="uid://djkv4pu5xtfad" path="res://assets/plate_hand.png" id="3_kls61"]
+[ext_resource type="Texture2D" uid="uid://dujtxmtqskogx" path="res://assets/cookedbeef_hand.png" id="5_jk1b1"]
+[ext_resource type="Texture2D" uid="uid://cuew6cy67trnq" path="res://assets/downbun_hand.png" id="6_4cyxn"]
+[ext_resource type="Texture2D" uid="uid://cnrgix5yj7e0g" path="res://assets/vegs_hand.png" id="7_u42ce"]
+[ext_resource type="FontFile" uid="uid://c1hkteisepuad" path="res://assets/Caveat-VariableFont_wght.ttf" id="8_4cyxn"]
+[ext_resource type="Texture2D" uid="uid://cfxxpn03dgwqf" path="res://assets/upbun_hand.png" id="8_e8g6d"]
+[ext_resource type="Texture2D" uid="uid://dd6xv65ossi06" path="res://assets/nomark.png" id="8_jk1b1"]
+[ext_resource type="Texture2D" uid="uid://bjvavprt7q8ns" path="res://assets/tomato_hand.png" id="9_e8g6d"]
+[ext_resource type="Texture2D" uid="uid://d0cvjaawij8mh" path="res://assets/cheese_hand.png" id="10_bi6x6"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_k0c2n"]
-size = Vector2(81.87036, 49.070705)
+size = Vector2(103.12069, 73.45068)
+
+[sub_resource type="LabelSettings" id="LabelSettings_s3ifu"]
+font = ExtResource("8_4cyxn")
+font_size = 25
 
 [node name="Table" type="Area2D" unique_id=861537544 groups=["table"]]
 rotation = 6.28307
@@ -19,34 +26,60 @@ script = ExtResource("1_y45yr")
 
 [node name="Up" type="TextureRect" parent="." unique_id=273602913]
 visible = false
-offset_left = -28.115404
-offset_top = -82.81558
-offset_right = 483.88458
-offset_bottom = 429.18442
+offset_left = -26.551466
+offset_top = -95.31538
+offset_right = 485.44855
+offset_bottom = 416.68463
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, 120)
 texture = ExtResource("8_e8g6d")
 
-[node name="Vegs" type="TextureRect" parent="." unique_id=1753314596]
+[node name="Tomato" type="TextureRect" parent="." unique_id=1627150685]
 visible = false
-offset_left = -28.115404
-offset_top = -75.96345
-offset_right = 483.88458
-offset_bottom = 436.03656
-texture = ExtResource("7_u42ce")
+offset_left = -26.551466
+offset_top = -88.46324
+offset_right = 485.44855
+offset_bottom = 423.53674
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, 130)
+texture = ExtResource("9_e8g6d")
+
+[node name="Cheese" type="TextureRect" parent="." unique_id=1987007183]
+visible = false
+offset_left = -26.551466
+offset_top = -81.61111
+offset_right = 485.44855
+offset_bottom = 430.3889
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, 70)
+texture = ExtResource("10_bi6x6")
 
 [node name="CB" type="TextureRect" parent="." unique_id=321796935]
 visible = false
-offset_left = -28.115404
-offset_top = -69.11131
-offset_right = 483.88458
-offset_bottom = 442.88867
+offset_left = -26.551466
+offset_top = -74.758965
+offset_right = 485.44855
+offset_bottom = 437.24103
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, 50)
 texture = ExtResource("5_jk1b1")
+
+[node name="Vegs" type="TextureRect" parent="." unique_id=1753314596]
+visible = false
+offset_left = -26.551466
+offset_top = -67.90683
+offset_right = 485.44855
+offset_bottom = 444.09317
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, 80)
+texture = ExtResource("7_u42ce")
 
 [node name="Down" type="TextureRect" parent="." unique_id=2137312258]
 visible = false
-offset_left = -28.115404
-offset_top = -62.25917
-offset_right = 483.88458
-offset_bottom = 449.74084
+offset_left = -26.551466
+offset_top = -61.05469
+offset_right = 485.44855
+offset_bottom = 450.9453
 texture = ExtResource("6_4cyxn")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=46895643 groups=["table"]]
@@ -61,21 +94,23 @@ scale = Vector2(0.10960442, 0.10956856)
 texture = ExtResource("3_kls61")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1700736347 groups=["table"]]
-position = Vector2(-0.0021629333, 18.749966)
-scale = Vector2(0.99999994, 0.99999994)
+position = Vector2(0.002608736, -41.406883)
+scale = Vector2(0.99999964, 0.99999964)
 shape = SubResource("RectangleShape2D_k0c2n")
 
 [node name="Label" type="Label" parent="." unique_id=1948330075]
-offset_left = -31.248861
-offset_top = -9.378584
-offset_right = 8.751139
-offset_bottom = 13.621416
+offset_left = -60.937027
+offset_top = -3.1320152
+offset_right = 69.4023
+offset_bottom = 63.867985
+label_settings = SubResource("LabelSettings_s3ifu")
+autowrap_mode = 2
 
 [node name="Burger" type="VBoxContainer" parent="." unique_id=2077028449]
-offset_left = -28.115406
-offset_top = -82.81558
-offset_right = 483.88458
-offset_bottom = 615.18445
+offset_left = -26.551468
+offset_top = -95.315384
+offset_right = 485.44855
+offset_bottom = 726.68463
 scale = Vector2(0.11051834, 0.11051834)
 theme_override_constants/separation = -450
 alignment = 2
@@ -86,51 +121,75 @@ anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
 
+[node name="TomatoHand" type="Sprite2D" parent="Control" unique_id=1239874471]
+visible = false
+position = Vector2(79.69689, -82.80317)
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("9_e8g6d")
+
+[node name="CheeseHand" type="Sprite2D" parent="Control" unique_id=2062447728]
+visible = false
+position = Vector2(81.25708, -62.490517)
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("10_bi6x6")
+
 [node name="UpbunHand" type="Sprite2D" parent="Control" unique_id=587913940]
 visible = false
-position = Vector2(81.258675, -76.553)
+position = Vector2(79.69905, -101.55312)
 scale = Vector2(0.1, 0.1)
 texture = ExtResource("8_e8g6d")
 
 [node name="VegsHand" type="Sprite2D" parent="Control" unique_id=1390093417]
 visible = false
-position = Vector2(81.25669, -59.365517)
+position = Vector2(81.25219, -20.3031)
 scale = Vector2(0.1, 0.1)
 texture = ExtResource("7_u42ce")
 
 [node name="DownbunHand" type="Sprite2D" parent="Control" unique_id=1017564420]
 visible = false
-position = Vector2(81.25309, -28.115583)
+position = Vector2(81.25093, -9.365621)
 scale = Vector2(0.1, 0.1)
 texture = ExtResource("6_4cyxn")
 
 [node name="CookedbeefHand" type="Sprite2D" parent="Control" unique_id=1814532502]
 visible = false
-position = Vector2(79.69238, -43.740738)
+position = Vector2(81.25525, -46.865547)
 scale = Vector2(0.1, 0.1)
 texture = ExtResource("5_jk1b1")
 
 [node name="1" type="Sprite2D" parent="Control" unique_id=1849231977]
 visible = false
-position = Vector2(118.759315, -82.79866)
+position = Vector2(120.3245, -106.23595)
 scale = Vector2(0.044166017, 0.044166017)
 texture = ExtResource("8_jk1b1")
 
 [node name="2" type="Sprite2D" parent="Control" unique_id=2083352281]
 visible = false
-position = Vector2(117.19466, -64.048874)
+position = Vector2(118.75967, -85.92366)
 scale = Vector2(0.044166017, 0.044166017)
 texture = ExtResource("8_jk1b1")
 
 [node name="3" type="Sprite2D" parent="Control" unique_id=343650870]
 visible = false
-position = Vector2(117.192314, -43.73641)
+position = Vector2(118.75733, -65.6112)
 scale = Vector2(0.044166017, 0.044166017)
 texture = ExtResource("8_jk1b1")
 
 [node name="4" type="Sprite2D" parent="Control" unique_id=808762360]
 visible = false
-position = Vector2(118.7523, -21.86127)
+position = Vector2(118.75515, -46.861237)
+scale = Vector2(0.044166017, 0.044166017)
+texture = ExtResource("8_jk1b1")
+
+[node name="5" type="Sprite2D" parent="Control" unique_id=1256874411]
+visible = false
+position = Vector2(117.190155, -24.986435)
+scale = Vector2(0.044166017, 0.044166017)
+texture = ExtResource("8_jk1b1")
+
+[node name="6" type="Sprite2D" parent="Control" unique_id=1248464077]
+visible = false
+position = Vector2(117.18764, -3.111494)
 scale = Vector2(0.044166017, 0.044166017)
 texture = ExtResource("8_jk1b1")
 

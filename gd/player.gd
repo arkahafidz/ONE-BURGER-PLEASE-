@@ -7,25 +7,27 @@ extends CharacterBody2D
 @onready var IB2: Button = $"../FridgeUI/VBoxContainer/IngredientButton2"
 @onready var IB3: Button = $"../FridgeUI/VBoxContainer/IngredientButton3"
 @onready var pg_stove: ProgressBar = $"../Stove/ProgressBar"
-@onready var pg_cuttingtable: ProgressBar = $"../CuttingTable/ProgressBar"
 
-@onready var beef_texture = preload("res://beef_hand.png")
-@onready var downbun_texture = preload("res://downbun_hand.png")
-@onready var upbun_texture = preload("res://upbun_hand.png")
-@onready var vegs_texture = preload("res://vegs_hand.png")
-@onready var cookedbeef_texture = preload("res://cookedbeef_hand.png")
-@onready var plate_texture = preload("res://plate_hand.png")
-@onready var burger_texture = preload("res://burger_hand.png")
+@onready var beef_texture = preload("res://assets/beef_hand.png")
+@onready var downbun_texture = preload("res://assets/downbun_hand.png")
+@onready var upbun_texture = preload("res://assets/upbun_hand.png")
+@onready var vegs_texture = preload("res://assets/vegs_hand.png")
+@onready var cookedbeef_texture = preload("res://assets/cookedbeef_hand.png")
+@onready var plate_texture = preload("res://assets/plate_hand.png")
+@onready var burger_texture = preload("res://assets/burger_hand.png")
+@onready var tomato_texture = preload("res://assets/tomato_hand.png")
+@onready var cheese_texture = preload("res://assets/cheese_hand.png")
 
-@onready var asp1: AudioStreamPlayer = $"../AudioStreamPlayer"
-@onready var asp2: AudioStreamPlayer = $"../AudioStreamPlayer2"
-@onready var plate_sfx = preload("res://freesound_community-plate-rack_5-79456.mp3")
-@onready var cooking_sfx = preload("res://justsomesounds-cooking-sound-442650.mp3")
-@onready var put_sfx = preload("res://freesound_community-put_item-83043.mp3")
-@onready var place_sfx = preload("res://freesound_community-place-100513.mp3")
-@onready var purge_sfx = preload("res://i_talha-booth_bindrop-637674.mp3")
-@onready var bell_sfx = preload("res://soundreality-bell-sound-effect-613873.mp3")
-@onready var correct_sfx = preload("res://freesound_community-correct-6033.mp3")
+@onready var plate_sfx = preload("res://sfx/freesound_community-plate-rack_5-79456.mp3")
+@onready var cooking_sfx = preload("res://sfx/justsomesounds-cooking-sound-442650.mp3")
+@onready var put_sfx = preload("res://sfx/freesound_community-put_item-83043.mp3")
+@onready var place_sfx = preload("res://sfx/freesound_community-place-100513.mp3")
+@onready var purge_sfx = preload("res://sfx/i_talha-booth_bindrop-637674.mp3")
+@onready var bell_sfx = preload("res://sfx/soundreality-bell-sound-effect-613873.mp3")
+@onready var correct_sfx = preload("res://sfx/freesound_community-correct-6033.mp3")
+@onready var fail_serve_sfx = preload("res://sfx/universfield-fail-reaction-123103.mp3")
+
+@onready var sprite_player: Sprite2D = $Skin
 
 var item_on_hand = ""
 var walkspeed: int = 300
@@ -60,6 +62,11 @@ func _physics_process(_delta: float) -> void:
 		velocity = input_direction * walkspeed
 		move_and_slide()
 		
+		if input_direction.x < 0:
+			sprite_player.flip_h = true
+		elif input_direction.x > 0:
+			sprite_player.flip_h = false
+		
 	if nearby_station != null and nearby_station.is_in_group("table") and Input.is_action_just_pressed(k_action):
 		dish_picked()
 		
@@ -88,12 +95,14 @@ func _on_area_2d_area_entered(area: Area2D) -> void:
 		sub_is_triggered()
 	elif area.is_in_group("stockvegs"):
 		sv_is_triggered()
+	elif area.is_in_group("stocktomato"):
+		st_is_triggered()
+	elif area.is_in_group("stockcheese"):
+		sc_is_triggered()
 	elif area.is_in_group("platerack"):
 		platerack_is_triggered()
 	elif area.is_in_group("table"):
 		table_is_triggered()
-	elif area.is_in_group("cuttingtable"):
-		cuttingtable_is_triggered()
 	elif area.is_in_group("trash"):
 		trash_is_triggered()
 	elif area.is_in_group("cashier"):
@@ -142,7 +151,7 @@ func stove_is_triggered() -> void:
 			item_on_hand = "burntbeef"
 			item_on_hand_2d.visible = true
 			item_on_hand_2d.texture = beef_texture
-			item_on_hand_2d.modulate = Color.BROWN
+			item_on_hand_2d.modulate = Color.BLACK
 		if cooked == "cookedbeef":
 			item_on_hand = "cookedbeef"
 			item_on_hand_2d.texture = cookedbeef_texture
@@ -160,6 +169,12 @@ func sdb_is_triggered() -> void:
 	
 func sv_is_triggered() -> void:
 	veg_picked()
+	
+func st_is_triggered() -> void:
+	tomato_picked()
+
+func sc_is_triggered() -> void:
+	cheese_picked()
 	
 func platerack_is_triggered() -> void:
 	if item_on_hand == "":
@@ -205,33 +220,18 @@ func table_is_triggered() -> void:
 	if nearby_station == null or not nearby_station.has_method("add_item"):
 		return
 	if item_on_hand == "plate":
-		play_sfx(place_sfx)
-		nearby_station.add_item(item_on_hand)
-		item_on_hand = ""
-		item_on_hand_2d.visible = false
-	if item_on_hand in ["cookedbeef", "vegs", "downbun", "upbun"] and nearby_station.get("has_plate") == true:
-		play_sfx(place_sfx)
-		nearby_station.add_item(item_on_hand)
-		item_on_hand = ""
-		item_on_hand_2d.visible = false
+		if nearby_station.add_item(item_on_hand):
+			play_sfx(place_sfx)
+			nearby_station.add_item(item_on_hand)
+			item_on_hand = ""
+			item_on_hand_2d.visible = false
+	if item_on_hand in ["cookedbeef", "vegs", "downbun", "upbun", "tomato", "cheese"] and nearby_station.get("has_plate") == true:
+		if nearby_station.add_item(item_on_hand):
+			play_sfx(place_sfx)
+			nearby_station.add_item(item_on_hand)
+			item_on_hand = ""
+			item_on_hand_2d.visible = false
 		
-func cuttingtable_is_triggered() -> void:
-	return
-	if item_on_hand == "bun":
-		item_on_hand = ""
-		item_on_hand_2d.visible = false
-		player_moving = false
-		pg_cuttingtable.visible = true
-		var tween = create_tween()
-		tween.tween_property(pg_cuttingtable, "value", 100, 2.0)
-		await get_tree().create_timer(2.0).timeout
-		pg_cuttingtable.visible = false
-		pg_cuttingtable.value = 0
-		player_moving = true
-		item_on_hand = "cut_buns"
-		item_on_hand_2d.visible = true
-		item_on_hand_2d.modulate = Color.PURPLE
-
 	if item_on_hand == "vegs":
 		item_on_hand = ""
 		item_on_hand_2d.visible = false
@@ -247,6 +247,7 @@ func trash_is_triggered() -> void:
 		play_sfx(purge_sfx)
 		item_on_hand = ""
 		item_on_hand_2d.visible = false
+		item_on_hand_2d.modulate = Color.WHITE
 		
 func beef_picked() -> void:
 	if item_on_hand == "":
@@ -275,6 +276,20 @@ func veg_picked() -> void:
 		item_on_hand_2d.visible = true
 		item_on_hand_2d.texture = vegs_texture
 		item_on_hand = "vegs"
+		
+func tomato_picked() -> void:
+	if item_on_hand == "":
+		play_sfx(put_sfx)
+		item_on_hand_2d.visible = true
+		item_on_hand_2d.texture = tomato_texture
+		item_on_hand = "tomato"
+		
+func cheese_picked() -> void:
+	if item_on_hand == "":
+		play_sfx(put_sfx)
+		item_on_hand_2d.visible = true
+		item_on_hand_2d.texture = cheese_texture
+		item_on_hand = "cheese"
 		
 func dish_pickeddd() -> void:
 	if nearby_station != null and nearby_station.get("burger_ready") == true:
@@ -322,8 +337,14 @@ func dish_picked() -> void:
 			item_on_hand_2d.texture = upbun_texture
 		"burger":
 			item_on_hand_2d.texture = burger_texture
+		"tomato":
+			item_on_hand_2d.texture = tomato_texture
+		"cheese":
+			item_on_hand_2d.texture = cheese_texture
 		
 func cashier_is_triggered(cashier: Area2D) -> void:
+	if burger_held == false or item_on_hand != "burger":
+		return
 	if burger_held == true or item_on_hand == "burger":
 		if cashier.has_method("serve_customer"):
 			play_sfx(bell_sfx)

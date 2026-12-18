@@ -1,0 +1,139 @@
+[gd_scene format=3 uid="uid://bytfupyhp3lt0"]
+
+[ext_resource type="Script" uid="uid://yxmjma31hdit" path="res://gd/mainmenu.gd" id="1_frxbt"]
+[ext_resource type="FontFile" uid="uid://c1hkteisepuad" path="res://assets/Caveat-VariableFont_wght.ttf" id="2_scv67"]
+[ext_resource type="Texture2D" uid="uid://vjgpqtgkqw3a" path="res://assets/burger_hand.png" id="3_scv67"]
+[ext_resource type="Texture2D" uid="uid://cfxxpn03dgwqf" path="res://assets/upbun_hand.png" id="4_030v6"]
+[ext_resource type="Texture2D" uid="uid://cefyh2b875nj6" path="res://assets/tomato.png" id="5_ahn2e"]
+[ext_resource type="Texture2D" uid="uid://dghmena0xxog2" path="res://assets/beef_hand.png" id="6_6kxwh"]
+[ext_resource type="Texture2D" uid="uid://dujtxmtqskogx" path="res://assets/cookedbeef_hand.png" id="7_nfr3u"]
+[ext_resource type="Texture2D" uid="uid://bjvavprt7q8ns" path="res://assets/tomato_hand.png" id="8_ahn2e"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ahn2e"]
+bg_color = Color(0.527709, 0.48281962, 0.46972978, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_yeor3"]
+font = ExtResource("2_scv67")
+font_size = 63
+
+[sub_resource type="LabelSettings" id="LabelSettings_l55u2"]
+font = ExtResource("2_scv67")
+font_size = 33
+
+[node name="Node2D" type="Node2D" unique_id=2074500924]
+
+[node name="Panel" type="Panel" parent="." unique_id=1049934595]
+z_index = -1000
+offset_right = 1150.0
+offset_bottom = 650.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_ahn2e")
+
+[node name="Mainmenu" type="CanvasLayer" parent="." unique_id=394662327]
+script = ExtResource("1_frxbt")
+
+[node name="PlayButton" type="Button" parent="Mainmenu" unique_id=2088924412]
+offset_left = 97.0
+offset_top = 160.0
+offset_right = 240.0
+offset_bottom = 219.0
+theme_override_fonts/font = ExtResource("2_scv67")
+theme_override_font_sizes/font_size = 32
+text = "Play"
+
+[node name="CreditButton" type="Button" parent="Mainmenu" unique_id=1828885911]
+offset_left = 97.0
+offset_top = 248.0
+offset_right = 240.0
+offset_bottom = 307.0
+theme_override_fonts/font = ExtResource("2_scv67")
+theme_override_font_sizes/font_size = 32
+text = "Credit"
+
+[node name="Title" type="Label" parent="Mainmenu" unique_id=1957081624]
+offset_left = 60.0
+offset_top = 51.0
+offset_right = 578.0
+offset_bottom = 131.0
+text = "ONE BURGER PLEASE!"
+label_settings = SubResource("LabelSettings_yeor3")
+
+[node name="CreditLayer" type="CanvasLayer" parent="." unique_id=246608553]
+visible = false
+
+[node name="BackButton" type="Button" parent="CreditLayer" unique_id=1778292246]
+offset_left = 492.0
+offset_top = 529.0
+offset_right = 635.0
+offset_bottom = 588.0
+theme_override_fonts/font = ExtResource("2_scv67")
+theme_override_font_sizes/font_size = 32
+text = "Back"
+
+[node name="Panel" type="Panel" parent="CreditLayer" unique_id=1726100295]
+offset_left = 214.0
+offset_top = 65.0
+offset_right = 915.0
+offset_bottom = 512.0
+
+[node name="Label" type="Label" parent="CreditLayer" unique_id=271945007]
+offset_left = 356.0
+offset_top = 221.0
+offset_right = 774.0
+offset_bottom = 353.0
+text = "Thanks to Pixabay for Sound Effects!
+
+Made by Arka with love ❤️"
+label_settings = SubResource("LabelSettings_l55u2")
+
+[node name="BurgerHand" type="Sprite2D" parent="." unique_id=1463719666]
+z_index = -100
+position = Vector2(276.00003, 65)
+rotation = 0.5235988
+scale = Vector2(0.07324217, 0.07324217)
+texture = ExtResource("3_scv67")
+
+[node name="UpbunHand" type="Sprite2D" parent="." unique_id=213321278]
+z_index = -100
+position = Vector2(171, 588)
+rotation = -0.2617994
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("4_030v6")
+
+[node name="Tomato" type="Sprite2D" parent="." unique_id=389404752]
+z_index = -100
+position = Vector2(1068, 46)
+rotation = 0.3051897
+texture = ExtResource("5_ahn2e")
+
+[node name="BeefHand" type="Sprite2D" parent="." unique_id=1185251329]
+z_index = -100
+position = Vector2(-15.999939, -77.99994)
+rotation = 1.3754472
+texture = ExtResource("6_6kxwh")
+
+[node name="CookedbeefHand" type="Sprite2D" parent="." unique_id=187579668]
+z_index = -100
+position = Vector2(153, -158)
+rotation = 1.4279888
+texture = ExtResource("7_nfr3u")
+
+[node name="BurgerHand2" type="Sprite2D" parent="." unique_id=66563816]
+z_index = -100
+position = Vector2(948.9875, 532.9874)
+rotation = -0.2929817
+scale = Vector2(0.26953125, 0.26953125)
+texture = ExtResource("3_scv67")
+
+[node name="BurgerHand3" type="Sprite2D" parent="." unique_id=1396390644]
+z_index = -100
+position = Vector2(1075.9875, 572.9874)
+rotation = 0.37669674
+scale = Vector2(0.26953125, 0.26953125)
+texture = ExtResource("3_scv67")
+
+[node name="TomatoHand" type="Sprite2D" parent="." unique_id=1888280881]
+z_index = -100
+position = Vector2(440.00003, 212.00003)
+rotation = -0.068195105
+scale = Vector2(0.34960938, 0.34960938)
+texture = ExtResource("8_ahn2e")

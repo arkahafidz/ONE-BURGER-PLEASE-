@@ -1,0 +1,86 @@
+[gd_scene format=3 uid="uid://cj6t02vlr54yr"]
+
+[ext_resource type="Script" uid="uid://2mq7tei38tvt" path="res://winlose.gd" id="1_htxkr"]
+[ext_resource type="FontFile" uid="uid://c1hkteisepuad" path="res://assets/Caveat-VariableFont_wght.ttf" id="2_htxkr"]
+[ext_resource type="Texture2D" uid="uid://vjgpqtgkqw3a" path="res://assets/burger_hand.png" id="3_htxkr"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_w4y6i"]
+font = ExtResource("2_htxkr")
+font_size = 63
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_m46u1"]
+bg_color = Color(0.527709, 0.48281962, 0.46972978, 1)
+
+[node name="Node2D" type="Node2D" unique_id=1320782385]
+
+[node name="Mainmenu" type="CanvasLayer" parent="." unique_id=1834554060]
+script = ExtResource("1_htxkr")
+
+[node name="BackButton" type="Button" parent="Mainmenu" unique_id=853460622]
+offset_left = 504.0
+offset_top = 230.0
+offset_right = 647.0
+offset_bottom = 289.0
+theme_override_fonts/font = ExtResource("2_htxkr")
+theme_override_font_sizes/font_size = 32
+text = "Main menu"
+
+[node name="Title" type="Label" parent="Mainmenu" unique_id=1200169056]
+offset_left = 457.0
+offset_top = 132.0
+offset_right = 681.0
+offset_bottom = 212.0
+text = "YOU WON"
+label_settings = SubResource("LabelSettings_w4y6i")
+
+[node name="BurgerHand" type="Sprite2D" parent="Mainmenu" unique_id=2049685553]
+position = Vector2(105, 497)
+scale = Vector2(0.35546875, 0.35546875)
+texture = ExtResource("3_htxkr")
+
+[node name="BurgerHand2" type="Sprite2D" parent="Mainmenu" unique_id=1413343268]
+position = Vector2(196.00002, 345)
+scale = Vector2(0.35546875, 0.35546875)
+texture = ExtResource("3_htxkr")
+
+[node name="BurgerHand3" type="Sprite2D" parent="Mainmenu" unique_id=757300033]
+position = Vector2(306, 478)
+scale = Vector2(0.35546875, 0.35546875)
+texture = ExtResource("3_htxkr")
+
+[node name="BurgerHand4" type="Sprite2D" parent="Mainmenu" unique_id=1016966200]
+position = Vector2(850, 98.00003)
+scale = Vector2(0.35546875, 0.35546875)
+texture = ExtResource("3_htxkr")
+
+[node name="BurgerHand5" type="Sprite2D" parent="Mainmenu" unique_id=776264757]
+position = Vector2(1049, 157)
+scale = Vector2(0.35546875, 0.35546875)
+texture = ExtResource("3_htxkr")
+
+[node name="BurgerHand6" type="Sprite2D" parent="Mainmenu" unique_id=788368112]
+position = Vector2(909, 569)
+scale = Vector2(0.35546875, 0.35546875)
+texture = ExtResource("3_htxkr")
+
+[node name="BurgerHand7" type="Sprite2D" parent="Mainmenu" unique_id=1154824955]
+position = Vector2(1112, 631)
+scale = Vector2(0.35546875, 0.35546875)
+texture = ExtResource("3_htxkr")
+
+[node name="BurgerHand8" type="Sprite2D" parent="Mainmenu" unique_id=1259883256]
+position = Vector2(14, -14)
+scale = Vector2(0.35546875, 0.35546875)
+texture = ExtResource("3_htxkr")
+
+[node name="BurgerHand9" type="Sprite2D" parent="Mainmenu" unique_id=1180110942]
+position = Vector2(215, 7)
+scale = Vector2(0.35546875, 0.35546875)
+texture = ExtResource("3_htxkr")
+
+[node name="Panel" type="Panel" parent="." unique_id=798715360]
+z_index = -1000
+offset_right = 1150.0
+offset_bottom = 650.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_m46u1")
+metadata/_edit_lock_ = true
