@@ -67,10 +67,21 @@ func _physics_process(_delta: float) -> void:
 		elif input_direction.x > 0:
 			sprite_player.flip_h = false
 		
-	if nearby_station != null and nearby_station.is_in_group("table") and Input.is_action_just_pressed(k_action):
-		dish_picked()
+	if Input.is_action_just_pressed(k_action):
+		var table_thing = get_table_thing()
+		if table_thing != null:
+			nearby_station = table_thing
+			dish_picked()
 		
-	interact_label.text = item_on_hand
+func get_table_thing() -> Area2D:
+	if is_instance_valid(nearby_station) and nearby_station.is_in_group("table"):
+		return nearby_station as Area2D
+	var sensor = get_node_or_null("Area2D") as Area2D
+	if sensor != null:
+		for area in sensor.get_overlapping_areas():
+			if area.is_in_group("table"):
+				return area
+	return null
 
 func play_sfx(sfx: AudioStream) -> void:
 	if sfx == null:
@@ -88,25 +99,25 @@ func _on_area_2d_area_entered(area: Area2D) -> void:
 	if area.is_in_group("stove"):
 		stove_is_triggered()
 	elif area.is_in_group("stockrawbeef"):
-		srb_is_triggered()
+		beef_picked()
 	elif area.is_in_group("stockdownbun"):
-		sdb_is_triggered()
+		bundown_picked()
 	elif area.is_in_group("stockupbun"):
-		sub_is_triggered()
+		bunup_picked()
 	elif area.is_in_group("stockvegs"):
-		sv_is_triggered()
+		veg_picked()
 	elif area.is_in_group("stocktomato"):
-		st_is_triggered()
+		tomato_picked()
 	elif area.is_in_group("stockcheese"):
-		sc_is_triggered()
+		cheese_picked()
 	elif area.is_in_group("platerack"):
 		platerack_is_triggered()
-	elif area.is_in_group("table"):
-		table_is_triggered()
 	elif area.is_in_group("trash"):
 		trash_is_triggered()
 	elif area.is_in_group("cashier"):
 		cashier_is_triggered(area)
+	elif area.is_in_group("table"):
+		table_is_triggered()
 		
 func _on_area_2d_area_exited(area: Area2D) -> void:
 	nearby_station = null
@@ -156,25 +167,6 @@ func stove_is_triggered() -> void:
 			item_on_hand = "cookedbeef"
 			item_on_hand_2d.texture = cookedbeef_texture
 			item_on_hand_2d.visible = true
-
-	
-func srb_is_triggered() -> void:
-	beef_picked()
-	
-func sub_is_triggered() -> void:
-	bunup_picked()
-	
-func sdb_is_triggered() -> void:
-	bundown_picked()
-	
-func sv_is_triggered() -> void:
-	veg_picked()
-	
-func st_is_triggered() -> void:
-	tomato_picked()
-
-func sc_is_triggered() -> void:
-	cheese_picked()
 	
 func platerack_is_triggered() -> void:
 	if item_on_hand == "":
@@ -185,67 +177,25 @@ func platerack_is_triggered() -> void:
 		item_on_hand_2d.texture = plate_texture
 		item_on_hand_2d.visible = true
 
-func table_is_triggereddd() -> void:
-	if item_on_hand == "plate":
-		item_on_hand = ""
-		item_on_hand_2d.modulate = Color.WHITE
-		item_on_hand_2d.visible = false
-		Events.order_stack_triggered.emit("plate")
-		
-	if item_on_hand == "cookedbeef":
-		print("placed")
-		item_on_hand = ""
-		item_on_hand_2d.visible = false
-		Events.order_stack_triggered.emit("cookedbeef")
-		
-	if item_on_hand == "vegs":
-		print("placed")
-		item_on_hand = ""
-		item_on_hand_2d.visible = false
-		Events.order_stack_triggered.emit("vegs")
-		
-	if item_on_hand == "downbun":
-		print("placed")
-		item_on_hand = ""
-		item_on_hand_2d.visible = false
-		Events.order_stack_triggered.emit("downbun")
-		
-	if item_on_hand == "upbun":
-		print("placed")
-		item_on_hand = ""
-		item_on_hand_2d.visible = false
-		Events.order_stack_triggered.emit("upbun")
-		
 func table_is_triggered() -> void:
 	if nearby_station == null or not nearby_station.has_method("add_item"):
 		return
 	if item_on_hand == "plate":
 		if nearby_station.add_item(item_on_hand):
 			play_sfx(place_sfx)
-			nearby_station.add_item(item_on_hand)
 			item_on_hand = ""
 			item_on_hand_2d.visible = false
 	if item_on_hand in ["cookedbeef", "vegs", "downbun", "upbun", "tomato", "cheese"] and nearby_station.get("has_plate") == true:
 		if nearby_station.add_item(item_on_hand):
 			play_sfx(place_sfx)
-			nearby_station.add_item(item_on_hand)
 			item_on_hand = ""
 			item_on_hand_2d.visible = false
-		
-	if item_on_hand == "vegs":
-		item_on_hand = ""
-		item_on_hand_2d.visible = false
-		player_moving = false
-		await get_tree().create_timer(2.0).timeout
-		player_moving = true
-		item_on_hand = "cut_vegs"
-		item_on_hand_2d.modulate = Color.DARK_GREEN
-		item_on_hand_2d.visible = true
 		
 func trash_is_triggered() -> void:
 	if item_on_hand != "":
 		play_sfx(purge_sfx)
 		item_on_hand = ""
+		burger_held = false
 		item_on_hand_2d.visible = false
 		item_on_hand_2d.modulate = Color.WHITE
 		
@@ -291,14 +241,8 @@ func cheese_picked() -> void:
 		item_on_hand_2d.texture = cheese_texture
 		item_on_hand = "cheese"
 		
-func dish_pickeddd() -> void:
-	if nearby_station != null and nearby_station.get("burger_ready") == true:
-		burger_held = true
-		item_on_hand = "burger"
-		item_on_hand_2d.visible
-		
 func dish_picked() -> void:
-	if item_on_hand != "":
+	if item_on_hand != "" or nearby_station == null:
 		return
 	
 	if nearby_station.get("burger_ready") == true:

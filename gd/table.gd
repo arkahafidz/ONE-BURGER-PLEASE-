@@ -107,8 +107,8 @@ func pick_ing_last() -> String:
 			part.reparent(self)
 		part.visible = false
 	is_burger_ready()
-	print("wooh " + last_item)
-	order.erase(last_item)
+	print("debug" + last_item)
+	print("debug" + str(order))
 	return last_item
 	
 func get_rects(item: String) -> TextureRect:
@@ -237,7 +237,7 @@ func move_to_vbox(part: TextureRect) -> void:
 		return
 	if part.get_parent() != burger:
 		part.reparent(burger)
-	burger.move_child(part, 1)
+	burger.move_child(part, 0)
 	part.visible = true
 	
 func reset_from_vbox() -> void:

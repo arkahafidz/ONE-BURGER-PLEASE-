@@ -12,3 +12,4 @@ func _ready() -> void:
 	
 func back() -> void:
 	get_tree().change_scene_to_file("res://tscn/mainmenu.tscn")
+	Events.reset_var()
